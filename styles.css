@@ -111,6 +111,25 @@ header {
     box-shadow: 0 0 32px rgba(34, 197, 94, 0.65);
 }
 
+/* NUEVO ESTILO: BOTÓN DESACTIVADO/SEÑALIZADO */
+.btn-disabled {
+    background: #374151; /* Color gris oscuro */
+    border: 1px solid #4b5563;
+    color: #9ca3af;
+    box-shadow: none;
+    cursor: not-allowed;
+    pointer-events: none; /* No permite clics */
+    filter: grayscale(80%);
+}
+
+.btn-disabled:hover {
+    transform: none;
+    filter: grayscale(80%);
+    box-shadow: none;
+    text-decoration: none;
+}
+
+
 .btn-secondary {
     display: inline-flex;
     align-items: center;
@@ -422,6 +441,61 @@ footer {
     background: #020617;
 }
 
+/* ESTILOS AÑADIDOS PARA EL FORMULARIO DE REGISTRO */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    align-items: end; 
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.form-group input::placeholder {
+    color: var(--muted);
+}
+
+.form-submit {
+    grid-column: 1 / -1; /* Ocupa todo el ancho */
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+.form-submit .btn-primary {
+    width: 100%;
+    max-width: 400px; 
+    padding: 0.7rem 1.2rem;
+    font-size: 1rem;
+}
+
+.form-note {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 840px) {
@@ -448,5 +522,131 @@ footer {
 
     .nav-links {
         justify-content: center;
+    }
+    
+    /* En pantallas pequeñas, cada campo ocupa una fila */
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (min-width: 841px) {
+    /* Layout de 3 columnas para el formulario en pantallas grandes */
+    .form-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+    
+    .form-submit {
+        grid-column: 1 / -1; /* El botón de submit sigue abarcando todo el ancho al final */
+        margin-top: 0;
+    }
+
+    .form-submit .btn-primary {
+        height: auto;
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .form-note {
+        grid-column: 1 / -1;
+    }
+}
+
+
+
+/* --- ESTILOS PARA LAS MODALES (SUCCESS/ERROR) --- */
+
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 1000; /* Asegura que esté por encima de todo */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro semitransparente */
+    backdrop-filter: blur(5px);
+    transition: opacity 0.3s ease;
+}
+
+.modal[aria-hidden="false"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--card);
+    margin: auto;
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 60px rgba(0, 0, 0, 0.4);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content h3 {
+    margin-top: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.modal-content p {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+.modal-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.modal-success .modal-icon {
+    color: var(--accent);
+}
+
+.modal-error .modal-icon {
+    color: var(--danger);
+}
+
+/* Botón de cerrar (X) */
+.modal-close-btn {
+    color: var(--muted);
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    font-size: 1.75rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-close-btn:hover,
+.modal-close-btn:focus {
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Estilo para el botón de la modal (éxito/error) */
+.modal-content .btn-primary {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+/* Animación para aparecer */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
     }
 }
